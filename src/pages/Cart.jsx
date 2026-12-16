@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
+import { Link } from "react-router-dom";
 
 function Cart() {
   const {
@@ -20,7 +21,9 @@ function Cart() {
   }, 0);
 
   // Delivery Charge
-  const deliveryCharge = subtotal === 0 || subtotal >= 50000 ? 0 : 99;
+  // ₹50,000 ya usse zyada par FREE delivery
+  const deliveryCharge =
+    subtotal === 0 || subtotal >= 50000 ? 0 : 99;
 
   // Grand Total
   const grandTotal = subtotal + deliveryCharge;
@@ -28,8 +31,11 @@ function Cart() {
   return (
     <div className="min-h-screen bg-gray-100 px-6 py-12">
 
-      {/* Page Heading */}
       <div className="max-w-7xl mx-auto">
+
+        {/* =========================
+            PAGE HEADING
+        ========================== */}
 
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-3">
           Shopping Cart
@@ -39,9 +45,12 @@ function Cart() {
           Review your items before checkout.
         </p>
 
+        {/* =========================
+            EMPTY CART
+        ========================== */}
+
         {cart.length === 0 ? (
 
-          /* Empty Cart */
           <div className="bg-white rounded-2xl shadow-md p-12 text-center">
 
             <h2 className="text-3xl font-bold text-gray-700">
@@ -52,20 +61,33 @@ function Cart() {
               Add some products to your cart and come back here.
             </p>
 
+            {/* Continue Shopping */}
+
+            <Link
+              to="/products"
+              className="inline-block mt-6 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold transition"
+            >
+              Continue Shopping
+            </Link>
+
           </div>
 
         ) : (
 
-          /* Cart Layout */
+          /* =========================
+             CART LAYOUT
+          ========================== */
+
           <div className="grid lg:grid-cols-3 gap-8">
 
             {/* =========================
-                LEFT SIDE - CART PRODUCTS
+                LEFT SIDE
             ========================== */}
 
             <div className="lg:col-span-2 space-y-6">
 
               {/* Total Items */}
+
               <div className="bg-white rounded-2xl shadow-md p-5">
 
                 <h2 className="text-2xl font-bold text-gray-800">
@@ -74,7 +96,10 @@ function Cart() {
 
               </div>
 
-              {/* Products */}
+              {/* =========================
+                  PRODUCTS
+              ========================== */}
+
               {cart.map((item) => (
 
                 <div
@@ -85,6 +110,7 @@ function Cart() {
                   <div className="flex flex-col md:flex-row gap-6">
 
                     {/* Product Image */}
+
                     <img
                       src={item.image}
                       alt={item.name}
@@ -92,6 +118,7 @@ function Cart() {
                     />
 
                     {/* Product Information */}
+
                     <div className="flex-1">
 
                       <h2 className="text-2xl font-bold text-gray-900">
@@ -103,16 +130,20 @@ function Cart() {
                       </p>
 
                       {/* Price */}
+
                       <p className="text-2xl font-bold text-green-600 mt-4">
                         ₹{item.price.toLocaleString()}
                       </p>
 
                       {/* Quantity */}
+
                       <div className="flex items-center gap-5 mt-5">
 
                         <span className="font-semibold text-gray-600">
                           Quantity:
                         </span>
+
+                        {/* Minus */}
 
                         <button
                           onClick={() => decreaseQty(item.id)}
@@ -121,9 +152,13 @@ function Cart() {
                           -
                         </button>
 
+                        {/* Quantity */}
+
                         <span className="text-xl font-bold">
                           {item.quantity}
                         </span>
+
+                        {/* Plus */}
 
                         <button
                           onClick={() => increaseQty(item.id)}
@@ -135,15 +170,22 @@ function Cart() {
                       </div>
 
                       {/* Item Total */}
+
                       <p className="text-gray-600 mt-4">
+
                         Item Total:{" "}
+
                         <span className="font-bold text-gray-900">
                           ₹
-                          {(item.price * item.quantity).toLocaleString()}
+                          {(
+                            item.price * item.quantity
+                          ).toLocaleString()}
                         </span>
+
                       </p>
 
                       {/* Remove */}
+
                       <button
                         onClick={() => removeFromCart(item.id)}
                         className="mt-5 bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition"
@@ -161,9 +203,9 @@ function Cart() {
 
             </div>
 
-
             {/* =========================
-                RIGHT SIDE - ORDER SUMMARY
+                RIGHT SIDE
+                ORDER SUMMARY
             ========================== */}
 
             <div>
@@ -175,6 +217,7 @@ function Cart() {
                 </h2>
 
                 {/* Total Items */}
+
                 <div className="flex justify-between text-gray-600 mb-4">
 
                   <span>
@@ -188,6 +231,7 @@ function Cart() {
                 </div>
 
                 {/* Subtotal */}
+
                 <div className="flex justify-between text-gray-600 mb-4">
 
                   <span>
@@ -201,6 +245,7 @@ function Cart() {
                 </div>
 
                 {/* Delivery */}
+
                 <div className="flex justify-between text-gray-600 mb-5">
 
                   <span>
@@ -218,9 +263,11 @@ function Cart() {
                 </div>
 
                 {/* Divider */}
+
                 <div className="border-t border-gray-200 my-5"></div>
 
                 {/* Grand Total */}
+
                 <div className="flex justify-between items-center">
 
                   <span className="text-xl font-bold text-gray-900">
@@ -233,18 +280,25 @@ function Cart() {
 
                 </div>
 
-                {/* Checkout Button */}
-                <button
-                  className="w-full mt-7 bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-bold text-lg transition"
+                {/* =========================
+                    CHECKOUT BUTTON
+                ========================== */}
+
+                <Link
+                  to="/checkout"
+                  className="block text-center w-full mt-7 bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-bold text-lg transition"
                 >
                   Proceed to Checkout
-                </button>
+                </Link>
 
                 {/* Free Delivery Message */}
+
                 {deliveryCharge === 0 && (
+
                   <p className="text-center text-green-600 text-sm font-medium mt-4">
                     🎉 You got FREE delivery!
                   </p>
+
                 )}
 
               </div>

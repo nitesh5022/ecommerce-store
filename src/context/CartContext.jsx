@@ -47,17 +47,20 @@ function CartProvider({ children }) {
       )
     );
   };
-
+  const clearCart = () => {
+  setCart([]);
+};
   return (
     <CartContext.Provider
-      value={{
-        cart,
-        addToCart,
-        removeFromCart,
-        increaseQty,
-        decreaseQty,
-      }}
-    >
+  value={{
+    cart,
+    addToCart,
+    removeFromCart,
+    increaseQty,
+    decreaseQty,
+    clearCart,
+  }}
+>
       {children}
     </CartContext.Provider>
   );
